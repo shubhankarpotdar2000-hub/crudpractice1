@@ -1,0 +1,29 @@
+<h3 class="alert alert-danger text-danger"> {{isInEditMode ? 'UPdate todo': 'Add Todo Items'}}</h3>
+
+<div class="card">
+    <div class="card-body">
+        <form #todoForm="ngForm" (ngSubmit)="ontodoAdd()">
+            <div class="form-group">
+                <label for="todoItem">todoItem</label>
+                <input type="text" class="form-control"
+                required
+                ngModel
+                name="todoItem"
+                #todoItem="ngModel"
+                >
+                <strong class="text-danger" *ngIf="todoItem.touched && todoItem.hasError('required')">
+                    todo Item is required field.....
+                </strong>
+
+                <button *ngIf="!isInEditMode"
+                 mat-raised-button color="primary" class="w-100">Add todoItems</button>
+
+                <button
+                (click)="onupdatetodo()"
+                *ngIf="isInEditMode"
+                 mat-raised-button color="accent" class="w-100" type="button">Update TodoItem</button>
+            </div>
+            
+        </form>
+    </div>
+</div>

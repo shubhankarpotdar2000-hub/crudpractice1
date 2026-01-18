@@ -1,0 +1,21 @@
+<p class="alert alert-danger text-danger text-center">todo task 4...</p>
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <app-todo4-form
+            (emitAddtodo)="getAddtodo($event)"
+             [idedit]="idforedit"
+             (emitUpdatetodo)="getUpdatetodoId($event)"
+            ></app-todo4-form>
+
+        </div>
+        <div class="col-md-8">
+            <app-todo4-list
+             [todoInfo]="todoArr4"
+             (emitremovetodo)="getremovetodoId($event)"
+             (emiteditId)="getEditId($event)"
+            ></app-todo4-list>
+
+        </div>
+    </div>
+</div>

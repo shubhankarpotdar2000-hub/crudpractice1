@@ -1,0 +1,27 @@
+
+<ng-container *ngIf="todoInfo.length > 0; else notodos">
+
+    <ul class="list-group alert alert-info">
+        <li *ngFor="let todo of todoInfo;"
+         class="list-item-group d-flex justify-content-between align-items-center">
+            <strong>{{todo.todoItem}}</strong>
+
+            <div>
+                <button 
+                (click)="onEditId(todo)"
+                mat-mini-fab color="primary" class="mr-2">
+                    <mat-icon>edit</mat-icon>
+                </button>
+               <button 
+               (click)="onRemovetodo(todo)"
+               mat-mini-fab color="warn">
+                <mat-icon>delete</mat-icon>
+               </button>
+            </div>
+        </li>
+    </ul>
+</ng-container>
+
+<ng-template #notodos>
+    <p class="text-danger"> no todo Items... </p>
+</ng-template>

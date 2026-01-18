@@ -1,0 +1,61 @@
+<ng-container *ngIf="mInfo.length > 0; else noMovie">
+    <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let movie of mInfo">
+   
+        
+    <div class="card">
+        <figure class="movieCard">
+
+            <img [src]="'https://image.tmdb.org/t/p/w500/'+( movie.backdrop_path   || movie.poster_path)"
+                [alt]="movie.title || movie.original_title"
+                 [title]="movie.title || movie.original_title">
+
+
+            <figcaption>
+                <div class="titleInfo">
+                    <div class="row">
+                        <div class="col-10">
+                            <h2>{{movie.title || movie.original_title}}</h2>
+                        </div>
+                        <div class="col-2">
+                            <h3><span class="badge" [ngClass]="{
+                                'badge-success': movie.vote_average >=7,
+                                'badge-warning': movie.vote_average>=5 && movie.vote_average<7,
+                                'badge-danger':movie.vote_average<5
+                            }">{{movie.vote_average}}</span></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview">
+                    <h5>{{movie.title}}</h5>
+                    <p>
+                        {{movie.overview}}
+                    </p>
+                </div>
+            </figcaption>
+        </figure>
+    </div>
+    <div class="bg-info card-footer d-flex justify-content-between align-items-center">
+        <button 
+        (click)="onEditMovie(movie)"
+        mat-raised-button color="primary">
+            Edit
+        </button>
+        <button
+        (click)="onRemovemovie(movie)"
+        mat-raised-button color="warn">
+            Delete
+        </button>
+    </div>
+
+
+</div>
+</div>
+</ng-container>
+
+<ng-template #noMovie>
+    <p class="alert alert-danger w-100 text-center">
+        no moviecards.....
+    </p>
+</ng-template>

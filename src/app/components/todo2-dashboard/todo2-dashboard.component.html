@@ -1,0 +1,20 @@
+<p class="alert alert-info text-info text-center font-weight-bold ">todo crud 2!</p>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <app-todo2-form
+            (emitAddtodo)="getAddtodoObj($event)"
+            [editInfo]="objofedit"
+            (emitUpdateobj)="getUpdatedobjform($event)"
+            ></app-todo2-form>
+        </div>
+        <div class="col-md-8">
+            <app-todo2-list
+            [todoInfo]="todoArr2"
+            (emitRemoveid)="getRemoveId($event)"
+            (emiteditobj)="getEditobj($event)"
+            ></app-todo2-list>
+        </div>
+    </div>
+</div>
